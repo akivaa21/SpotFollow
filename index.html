@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpotFollow - Intelligent Ads Monitoring</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <span>SpotFollow</span>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="icon">🤖</span> Agents
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="icon">📝</span> Change History
+                </a>
+                <a href="#" class="nav-item" id="nav-generator">
+                    <span class="icon">✨</span> Ad Generator
+                </a>
+                <a href="#" class="nav-item" id="nav-mysite">
+                    <span class="icon">🏠</span> My Site
+                </a>
+                <a href="#" class="nav-item" id="nav-competitors">
+                    <span class="icon">⚔️</span> Competitor URLs
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="icon">⚙️</span> Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="avatar">DA</div>
+                    <div class="details">
+                        <span class="name">Digital Agency</span>
+                        <span class="status">Pro Plan</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- DASHBOARD VIEW -->
+            <div id="view-dashboard">
+                <header class="top-bar">
+                    <h1>Agent Dashboard</h1>
+                    <div class="controls">
+                        <button class="btn-secondary" id="simulateTimeBtn">
+                            ⏱️ Simulate +2 Days
+                        </button>
+                        <button class="btn-primary" id="connectAdsBtn">
+                            <span class="icon-google">G</span> Connect Google Ads
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Stats Overview -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon purple">👁️</div>
+                        <div class="stat-value" id="monitoredCount">0</div>
+                        <div class="stat-label">Active Monitors</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">📈</div>
+                        <div class="stat-value" id="upliftCount">+0%</div>
+                        <div class="stat-label">Avg CTR Uplift</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon blue">⚡</div>
+                        <div class="stat-value">Active</div>
+                        <div class="stat-label">System Status</div>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <!-- Change Feed -->
+                    <div class="card feed-card">
+                        <div class="card-header">
+                            <h2>Recent Change History</h2>
+                            <span class="badge">Live</span>
+                        </div>
+                        <div class="card-body" id="changeFeed">
+                            <!-- Items injected by JS -->
+                            <div class="empty-state">
+                                Connect Google Ads to see changes...
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Active Agents -->
+                    <div class="card agent-card">
+                        <div class="card-header">
+                            <h2>Agent Activities</h2>
+                        </div>
+                        <div class="card-body" id="agentActivities">
+                            <!-- Items injected by JS -->
+                            <div class="empty-state">
+                                No active agents running.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GENERATOR VIEW -->
+            <div id="view-generator" style="display: none;">
+                <header class="top-bar">
+                    <h1>Ad Copy Generator</h1>
+                </header>
+
+                <div class="generator-layout">
+                    <!-- Input -->
+                    <div class="card input-card">
+                        <div class="card-header">
+                            <h2>🎯 Keywords Input</h2>
+                        </div>
+                        <div class="card-body">
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">
+                                Enter target URL and keywords.<br>
+                                <em>If keywords are empty, we'll extract them from the URL content.</em>
+                            </p>
+                            <input type="text" id="targetUrl" placeholder="https://mysite.com/landing-page"
+                                style="width: 100%; margin-bottom: 1rem; background: rgba(15, 23, 42, 0.5); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.75rem; color: white; outline: none;">
+                            <textarea id="keywordInput" placeholder="Enter keywords (one per line)..."
+                                rows="6"></textarea>
+
+                            <div class="button-stack"
+                                style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem;">
+                                <button class="btn-primary" id="genKeywordsBtn">
+                                    🔑 Generate based on Keywords
+                                </button>
+                                <button class="btn-secondary" id="genUrlBtn" style="border: 1px solid #6366f1;">
+                                    🌐 Generate based on My URL
+                                </button>
+                                <button class="btn-secondary" id="genCompetitorBtn"
+                                    style="border: 1px solid #f87171; color: #f87171;">
+                                    🕵️ Generate based on Competitors
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Output -->
+                    <div class="card output-card">
+                        <div class="card-header">
+                            <h2>🚀 Generated Assets</h2>
+                            <div style="display: flex; gap: 0.5rem; align-items: center;">
+                                <button class="btn-secondary" id="downloadCsvBtn"
+                                    style="padding: 0.4rem 0.8rem; font-size: 0.8rem; display: none;">
+                                    📥 Download CSV
+                                </button>
+                                <div class="badge" id="resultsBadge">0 Results</div>
+                            </div>
+                        </div>
+                        <div class="card-body" id="resultsFeed">
+                            <div class="empty-state">
+                                Enter keywords to generate optimized headlines and descriptions.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MY SITE VIEW -->
+            <div id="view-mysite" style="display: none;">
+                <header class="top-bar">
+                    <h1>My Site Configuration</h1>
+                </header>
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Saved Landing Pages</h2>
+                    </div>
+                    <div class="card-body">
+                        <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+                            <input type="text" id="myPageUrlInput" placeholder="https://mysite.com/new-offer"
+                                style="flex:1; background: rgba(15, 23, 42, 0.5); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.75rem; color: white; outline: none;">
+                            <button class="btn-primary" id="saveMySiteBtn">Save URL</button>
+                        </div>
+                        <div id="mySiteList" class="url-list">
+                            <!-- Injected -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COMPETITORS VIEW -->
+            <div id="view-competitors" style="display: none;">
+                <header class="top-bar">
+                    <h1>Competitor Management</h1>
+                </header>
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Tracked Competitor Domains</h2>
+                    </div>
+                    <div class="card-body">
+                        <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+                            <input type="text" id="compUrlInput" placeholder="https://competitor.com"
+                                style="flex:1; background: rgba(15, 23, 42, 0.5); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.75rem; color: white; outline: none;">
+                            <button class="btn-primary" id="saveCompBtn">Track Competitor</button>
+                        </div>
+                        <div id="competitorList" class="url-list">
+                            <!-- Injected -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
